@@ -154,7 +154,7 @@ Palette base (già in `src/script/grafica.gd`):
 
 Solo ispirazione di tecnica, nessun nome o contenuto da copiare.
 
-- **Pixel art da palmare anni 2000 (GRDC classici):** prendere contorni scuri, palette
+- **Pixel art da palmare anni 2000 (giochi di ruolo classici):** prendere contorni scuri, palette
   di 16–32 colori per sprite, finestre di dialogo blu a bordo doppio. Evitare: personaggi
   chibi e colori saturi da cartone.
 - **Ex voto dipinti e santini del Sud Italia:** prendere frontalità, raggiere d'oro,
