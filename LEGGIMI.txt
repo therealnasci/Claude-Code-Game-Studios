@@ -1,0 +1,114 @@
+COTRARI: UN ROGUELIKE DI SCOPA - Prototipo 0.13
+==============================================
+
+COME APRIRE IL PROGETTO
+1. Avvia Godot.
+2. Nel Gestore progetti apri "Cotrari: un roguelike di Scopa"
+   (se non c'è: Importa > scegli project.godot in questa cartella).
+3. Premi F5 per giocare. Si apre il menu principale.
+
+COME SI GIOCA (Nuova partita)
+- Prima scegli il PERSONAGGIO: ognuno ha un mazzo iniziale diverso.
+    U Cotraru      mazzo bilanciato (due carte per valore)
+    U Gioielliere  solo carte di Denari
+    A Nonna        solo carte da 1 a 5 con trucchi (difficile)
+    U Massaru      solo carte da 6 a 10
+    U Forestieru   20 carte a caso
+- Parti dal fondo della MAPPA delle viozze e sali piano per piano
+  fino al Santuario, dove ti aspetta il boss.
+- Luoghi: Sfida (rosso), Evento (verde), Bottega (oro), Fontana (blu).
+- SFIDA: hai il TUO mazzo di 20 carte. Ogni turno peschi 3 carte e fai
+  UNA SOLA MOSSA (le carte "Mangia fidjolu" te ne danno una in più). Clicca una
+  carta, poi scegli:
+    "Prendi ..."  = fai una presa: il danno è Fiches x Molt.
+                    Se svuoti il tavolo è SCOPA (colpo critico).
+    "Cala sul tavolo" = la lasci sul tavolo (i Bastoni ti danno Parata).
+  Sopra l'avversario leggi la sua PROSSIMA MOSSA: preparati.
+- I SEMI hanno un effetto: Spade +5 fiches, Coppe curano 2,
+  Denari danno 3 soldi, Bastoni calati danno Parata.
+- Le carte col NASTRO ROSSO hanno un potenziamento: passa il mouse
+  sopra la carta per leggere cosa fa.
+- Dopo ogni sfida vinta scegli 1 carta su 3 da aggiungere al mazzo.
+- Bottega: compri carte, togli carte deboli, ti riposi.
+- Fontana: ti curi, potenzi una carta oppure FONDI due carte: la nuova
+  vale metà dell'una più metà dell'altra (arrotondato in su), prende il
+  seme della prima e un potenziamento.
+
+DOVE SI TROVA COSA
+- src/script/dati.gd       PERSONAGGI, BOSS ed EVENTI (testi e numeri)
+- src/script/carta.gd      la carta, i potenziamenti, il mazzo iniziale
+- src/script/regole.gd     regole della Scopa e numeri Fiches x Molt
+- src/script/sfida.gd      il combattimento
+- src/script/mappa.gd      la mappa delle viozze
+- src/script/luogo.gd      ricompensa, bottega, fontana, eventi, fine partita
+- src/script/partita.gd    vita, soldi, mazzo e mappa della partita in corso
+- src/script/grafica.gd    come si disegnano carte, pulsanti e pannelli
+- src/script/classica.gd   la Scopa classica della versione 0.2
+- src/script/scelta.gd     la schermata di scelta del personaggio
+- assets/carte_affresco/  le carte in stile affresco (.png)
+- assets/ritratti/    i ritratti di personaggi e avversari (.png)
+- assets/carte/       le carte in stile maiolica della 0.2 (.svg)
+
+PRIME MODIFICHE FACILI
+- Stile delle carte: in src/script/grafica.gd cambia STILE := "affresco"
+  in "maiolica" per tornare alle carte della versione 0.2.
+- Personaggi: PERSONAGGI in src/script/dati.gd (vita, soldi, mazzo).
+- Aggiungi un personaggio: in src/script/dati.gd copia un blocco { ... }
+  dentro NEMICI e cambia nome, vita, mosse e frasi.
+- Vita iniziale: VITA_INIZIALE in src/script/partita.gd.
+- Mosse per turno e carte pescate: "giocate" e "mano" dei PERSONAGGI
+  in src/script/dati.gd.
+Salva con Ctrl+S e premi F5.
+
+NOVITA' 0.6
+- Nuova schermata principale: logo minimale oro e blu (raggiera, tre carte,
+  rami d'ulivo) e sfondo disegnato a linee col lungomare di Siderno
+  (palme, ringhiera a rosoni, lampione). Menu in carattere Cinzel.
+- Il logo si rigenera con tools/grafica/gen_logo.py (Python).
+- Carattere Cinzel di Natanael Gama, licenza SIL Open Font License
+  (assets/font/LICENZA-Cinzel-OFL.txt): libero anche per uso commerciale.
+
+NOVITA' 0.7 - NUOVI POTENZIAMENTI (tutti i vecchi sono stati tolti)
+- Mangia fidjolu: quando la giochi fai una mossa in più.
+- Manu pesanti: la presa fa 1/4 di danno in più.
+- Pisciaturi: scambiala con una carta del tavolo (non usa la mossa).
+- Amaruju: quando la giochi peschi una carta in più.
+- Disonestu: scartala per togliere una carta dal tavolo (non usa la mossa).
+- A Nonna ora ha Assi Mangia fidjolu, Tre Amaruju e Cinque Manu pesanti.
+
+NOVITA' 0.8 - PIXEL ART
+- Fondali in pixel art: la piazzetta al tramonto dietro tutte le schermate
+  e nelle sfide; la chiesa di notte nella sfida col boss.
+- Personaggi in pixel art: nella scelta del personaggio e nella scena
+  della sfida (tu a sinistra, l'avversario a destra).
+- Le carte restano per ora in stile affresco.
+- Generatori: tools/grafica/gen_pixel.py, gen_pixel_notte2.py, gen_sprite.py.
+
+NOVITA' 0.9
+- Menu iniziale in pixel art: la chiesa di notte come sfondo, logo in pixel
+  art stile gioco di ruolo classico (tools/grafica/gen_logo_pixel.py) e menu in
+  una finestra blu con la manina. Si usa anche con le frecce e Invio.
+
+NOVITA' 0.10
+- Passando il mouse su una carta della mano si accendono sul tavolo le
+  carte che prenderebbe e accanto a "La tua mano" leggi il danno
+  (fiches x molt, Scopa, Difesa del nemico).
+- Se le prese possibili sono più di una: rotellina del mouse o tasto
+  destro sulla carta per passare da una all'altra. Quando poi clicchi la
+  carta, la presa che stavi guardando è il primo bottone.
+
+NOVITA' 0.11
+- Dietro il logo c'è la Madonna in pixel art con la corona, la raggiera
+  d'oro, gli angioletti, le nuvole e le tre carte in mano
+  (tools/grafica/gen_madonna.py e gen_logo_pixel.py).
+
+NOVITA' 0.12
+- Madonna del logo ridisegnata con tono più sacro e solenne: proporzioni
+  allungate, viso dipinto a mano con lo sguardo basso, corona alta, dodici
+  stelle, manto oltremare con bordo d'oro, veste cremisi, luna e nuvole
+  ai piedi. Niente più angioletti da cartone.
+
+NOVITA' 0.13
+- Personaggi ridisegnati con tono più serio: più alti, testa più piccola,
+  visi adulti con sguardo fermo e sopracciglia aggrottate, colori più
+  sobri e contorno più scuro (tools/grafica/gen_sprite.py).

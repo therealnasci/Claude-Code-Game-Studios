@@ -1,0 +1,195 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/script/classica.gd" id="1_main"]
+[ext_resource type="Texture2D" path="res://assets/piastrella.svg" id="2_tile"]
+
+[sub_resource type="StyleBoxFlat" id="Tappeto"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+bg_color = Color(0.09, 0.36, 0.22, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.42, 0.25, 0.12, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="Pergamena"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+bg_color = Color(0.965, 0.92, 0.82, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.12, 0.37, 0.66, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="Riquadro"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.965, 0.92, 0.82, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.85, 0.64, 0.1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="Classica" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Sfondo" type="TextureRect" parent="."]
+modulate = Color(0.85, 0.85, 0.85, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_tile")
+stretch_mode = 1
+
+[node name="Margini" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="Righe" type="HBoxContainer" parent="Margini"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Tappeto" type="PanelContainer" parent="Margini/Righe"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Tappeto")
+
+[node name="Colonna" type="VBoxContainer" parent="Margini/Righe/Tappeto"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Info" type="Label" parent="Margini/Righe/Tappeto/Colonna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Obiettivo: 0 | Punti: 0"
+
+[node name="TitoloAvversario" type="Label" parent="Margini/Righe/Tappeto/Colonna"]
+layout_mode = 2
+text = "Avversario"
+
+[node name="ManoAvversario" type="HBoxContainer" parent="Margini/Righe/Tappeto/Colonna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+
+[node name="TitoloTavolo" type="Label" parent="Margini/Righe/Tappeto/Colonna"]
+layout_mode = 2
+text = "Tavolo"
+
+[node name="Tavolo" type="HFlowContainer" parent="Margini/Righe/Tappeto/Colonna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 165)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TitoloMano" type="Label" parent="Margini/Righe/Tappeto/Colonna"]
+layout_mode = 2
+text = "La tua mano (clicca una carta)"
+
+[node name="ManoGiocatore" type="HBoxContainer" parent="Margini/Righe/Tappeto/Colonna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 170)
+layout_mode = 2
+
+[node name="Opzioni" type="HFlowContainer" parent="Margini/Righe/Tappeto/Colonna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+
+[node name="Pergamena" type="PanelContainer" parent="Margini/Righe"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Pergamena")
+
+[node name="Registro" type="RichTextLabel" parent="Margini/Righe/Pergamena"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/default_color = Color(0.17, 0.11, 0.08, 1)
+bbcode_enabled = true
+scroll_following = true
+
+[node name="FineRound" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Centro" type="CenterContainer" parent="FineRound"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pannello" type="PanelContainer" parent="FineRound/Centro"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Riquadro")
+
+[node name="Contenuto" type="VBoxContainer" parent="FineRound/Centro/Pannello"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Riepilogo" type="RichTextLabel" parent="FineRound/Centro/Pannello/Contenuto"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 460)
+layout_mode = 2
+theme_override_colors/default_color = Color(0.17, 0.11, 0.08, 1)
+bbcode_enabled = true
+
+[node name="BottoneNuovo" type="Button" parent="FineRound/Centro/Pannello/Contenuto"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Nuovo round"

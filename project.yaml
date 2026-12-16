@@ -25,3 +25,38 @@ framework:
 # here. `/project-settings --local <key>=<value>` writes there; `/project-settings <key>=<value>`
 # edits this file. See `.claude/docs/config-resolution.md` for the full
 # precedence order.
+
+# --- Cotrari: un roguelike di Scopa (importato dal prototipo 0.13) ---
+project:
+  name: "Cotrari: un roguelike di Scopa"
+  goal: sell                 # gioco da vendere su Steam
+
+modes:
+  rigor: minimal             # una funzione alla volta, niente GDD obbligatori
+  automation: collaborative  # chiede prima di scrivere file
+
+engine:
+  name: "Godot"
+  version: "4.8"             # l'editor dell'utente; provato anche con 4.6 headless
+  language: "GDScript"
+  rendering: "Compatibility"
+  physics: "Godot Physics 2D"
+
+specialists:
+  code: "godot-gdscript-specialist"
+  shader: "godot-shader-specialist"
+  ui: "godot-specialist"
+  additional: []
+
+platform:
+  multiplayer: false
+  online: false
+  targets: [PC]
+  primary_input: "Keyboard/Mouse"
+  gamepad_support: "None"
+  touch_support: "None"
+  cert_tier: steam
+
+commands:
+  run: "godot --path . --windowed --resolution 1280x800"
+  smoke: "godot --headless --quit-after 5"

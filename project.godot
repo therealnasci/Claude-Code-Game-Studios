@@ -1,0 +1,29 @@
+; File di configurazione del progetto Godot.
+; Non serve modificarlo a mano: Godot lo aggiorna da solo
+; quando cambi le impostazioni da Progetto > Impostazioni progetto.
+
+config_version=5
+
+[application]
+
+config/name="Cotrari: un roguelike di Scopa"
+config/description="Prototipo 0.4: personaggi con mazzi diversi e stile affresco."
+run/main_scene="res://src/scene/titolo.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Partita="*res://src/script/partita.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=800
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
